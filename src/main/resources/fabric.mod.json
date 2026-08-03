@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "orientationtool",
+  "version": "${version}",
+  "name": "Orientation Wrench",
+  "description": "Adds a wrench you can use on already-placed blocks to cycle their orientation (axis, facing, rotation) without having to break and replace them.",
+  "authors": ["You"],
+  "contact": {},
+  "license": "CC0-1.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.orientationtool.OrientationToolMod"]
+  },
+  "mixins": [],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

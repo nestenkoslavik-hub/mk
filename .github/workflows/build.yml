@@ -1,0 +1,47 @@
+name: Build mod
+
+# Только ручной запуск: во вкладке Actions нажимаете "Run workflow".
+# Никаких автоматических запусков при пуше не будет.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      # Проект не содержит gradle-wrapper.jar (бинарный файл), поэтому
+      # ставим Gradle прямо в раннере вместо использования ./gradlew.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.4.0'
+
+      - name: Build with Gradle
+        run: gradle build --stacktrace --no-daemon
+
+      - name: Upload built jar
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orientationtool-jar
+          path: build/libs/*.jar
+
+      - name: Upload full build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            build/reports/**
+            **/*.log
+          if-no-files-found: ignore
